@@ -1,0 +1,1745 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VapeCloud BR â€” Pods & Dispositivos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080b10;--surface:#0f1420;--card:#111827;--accent:#00f5d4;--accent2:#ff6b35;--accent3:#7c3aed;--text:#e8eaf2;--muted:#6b7280;--border:#1e2535;--glow:0 0 30px rgba(0,245,212,0.15);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,245,212,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,212,0.025) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+@keyframes modalIn{from{opacity:0;transform:scale(0.92) translateY(24px);}to{opacity:1;transform:scale(1) translateY(0);}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(0,245,212,0.2);}50%{box-shadow:0 0 45px rgba(0,245,212,0.5);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+header{position:sticky;top:0;z-index:100;background:rgba(8,11,16,0.95);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:3px;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;}
+.logo em{font-style:normal;-webkit-text-fill-color:var(--accent2);}
+nav{display:flex;gap:2rem;}
+nav a{color:var(--muted);text-decoration:none;font-size:0.82rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.2s;cursor:pointer;}
+nav a:hover{color:var(--accent);}
+.cart-btn{background:var(--accent);color:var(--bg);border:none;padding:0.5rem 1.2rem;border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;cursor:pointer;display:flex;align-items:center;gap:0.5rem;transition:all 0.2s;}
+.cart-btn:hover{background:#00d4b8;transform:translateY(-1px);}
+.account-btn{background:transparent;color:var(--text);border:1px solid var(--border);padding:0.5rem 1rem;border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;cursor:pointer;display:flex;align-items:center;gap:0.45rem;transition:all 0.2s;}
+.account-btn:hover{border-color:var(--accent);color:var(--accent);}
+.cart-count{background:var(--accent2);color:white;border-radius:999px;width:19px;height:19px;font-size:0.65rem;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.hero{position:relative;z-index:1;padding:4rem 2rem 3rem;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;max-width:1240px;margin:0 auto;}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;}
+.orb1{width:500px;height:500px;background:rgba(0,245,212,0.08);top:-150px;left:-5%;}
+.orb2{width:350px;height:350px;background:rgba(124,58,237,0.1);bottom:-100px;right:5%;}
+.hero-tag{display:inline-block;background:rgba(0,245,212,0.08);border:1px solid rgba(0,245,212,0.25);color:var(--accent);font-size:0.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:0.4rem 1.2rem;border-radius:999px;margin-bottom:1.5rem;animation:fadeDown 0.5s ease both;}
+h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,5vw,5.5rem);line-height:0.93;letter-spacing:2px;margin-bottom:1.5rem;animation:fadeDown 0.5s 0.1s ease both;}
+h1 .accent-line{background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{color:var(--muted);font-size:0.95rem;max-width:480px;line-height:1.75;animation:fadeDown 0.5s 0.2s ease both;margin-bottom:2rem;}
+.hero-badges{display:flex;gap:0.8rem;flex-wrap:wrap;animation:fadeDown 0.5s 0.3s ease both;}
+.badge{display:flex;align-items:center;gap:0.5rem;background:var(--surface);border:1px solid var(--border);padding:0.45rem 1rem;border-radius:999px;font-size:0.78rem;color:var(--muted);}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+.hero-img-wrap{display:flex;align-items:center;justify-content:center;animation:float 4s ease-in-out infinite;}
+.hero-img-wrap img{max-width:100%;max-height:420px;object-fit:contain;filter:drop-shadow(0 20px 60px rgba(0,245,212,0.25)) drop-shadow(0 0 80px rgba(124,58,237,0.2));border-radius:20px;}
+.section{position:relative;z-index:1;padding:3rem 2rem;max-width:1240px;margin:0 auto;}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;}
+.section-title span{color:var(--accent);}
+.filter-wrap{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.ftab{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:0.4rem 1rem;border-radius:6px;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;cursor:pointer;transition:all 0.2s;letter-spacing:0.5px;text-transform:uppercase;}
+.ftab.active,.ftab:hover{background:var(--accent);border-color:var(--accent);color:var(--bg);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.5rem;}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:all 0.3s;position:relative;}
+.pcard:hover{border-color:rgba(0,245,212,0.45);transform:translateY(-6px);box-shadow:var(--glow);}
+.pbadge{position:absolute;top:12px;right:12px;font-size:0.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:0.28rem 0.65rem;border-radius:5px;z-index:3;}
+.pbadge.hot{background:var(--accent2);color:#fff;}
+.pbadge.new{background:var(--accent3);color:#fff;}
+.pbadge.sale{background:#16a34a;color:#fff;}
+.pimg{height:230px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#0a0f1a,#151e30);}
+.pimg::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(0,245,212,0.08),transparent 70%);pointer-events:none;z-index:1;}
+.pimg img{max-height:200px;max-width:88%;object-fit:contain;position:relative;z-index:2;transition:transform 0.4s ease;filter:drop-shadow(0 10px 30px rgba(0,0,0,0.6));}
+.pcard:hover .pimg img{transform:scale(1.08) translateY(-5px);}
+.pimg .fallback{position:relative;z-index:2;font-size:5rem;opacity:0.2;}
+.pbody{padding:1.2rem;}
+.pbrand{font-size:0.67rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:0.3rem;}
+.pname{font-size:1rem;font-weight:700;margin-bottom:0.35rem;line-height:1.3;}
+.pdesc{font-size:0.76rem;color:var(--muted);line-height:1.55;margin-bottom:0.9rem;}
+.pflavors{display:flex;flex-wrap:wrap;gap:0.3rem;margin-bottom:1rem;}
+.fchip{background:rgba(0,245,212,0.06);border:1px solid rgba(0,245,212,0.18);color:var(--accent);font-size:0.62rem;padding:0.2rem 0.5rem;border-radius:4px;font-weight:600;}
+.pfooter{display:flex;align-items:center;justify-content:space-between;}
+.pprice-wrap{display:flex;flex-direction:column;}
+.pprice-old{font-size:0.72rem;color:var(--muted);text-decoration:line-through;font-family:'Space Mono',monospace;}
+.pprice{font-family:'Space Mono',monospace;font-size:1.35rem;font-weight:700;color:var(--accent);}
+.buy-btn{background:var(--accent);color:var(--bg);border:none;padding:0.58rem 1.2rem;border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;cursor:pointer;transition:all 0.2s;}
+.buy-btn:hover{background:#00d4b8;transform:scale(1.05);}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);backdrop-filter:blur(10px);z-index:1000;align-items:center;justify-content:center;padding:1rem;}
+.overlay.open{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;max-width:490px;width:100%;position:relative;animation:modalIn 0.3s ease;max-height:90vh;overflow-y:auto;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--surface);border:1px solid var(--border);color:var(--muted);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.modal-close:hover{border-color:var(--accent);color:var(--accent);}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:2px;margin-bottom:0.3rem;}
+.modal-sub{color:var(--muted);font-size:0.83rem;margin-bottom:1.5rem;line-height:1.6;}
+.order-preview{display:flex;align-items:center;gap:1rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1.5rem;}
+.order-preview img{width:72px;height:72px;object-fit:contain;border-radius:8px;background:#0a0f1a;padding:6px;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.5));}
+.order-preview-brand{font-size:0.7rem;color:var(--accent);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+.order-preview-name{font-weight:700;font-size:0.95rem;margin:0.2rem 0;}
+.form-group{margin-bottom:1.1rem;}
+.form-label{font-size:0.73rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;display:block;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.7rem 1rem;border-radius:8px;font-family:'Syne',sans-serif;font-size:0.9rem;transition:border-color 0.2s;outline:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent);}
+.form-select option{background:var(--card);}
+.form-textarea{resize:vertical;min-height:75px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.summary-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:1.2rem;}
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:0.3rem 0;font-size:0.88rem;}
+.summary-row.total{border-top:1px solid var(--border);margin-top:0.5rem;padding-top:0.8rem;font-weight:700;font-size:1rem;color:var(--accent);}
+.btn-primary{width:100%;background:var(--accent);color:var(--bg);border:none;padding:0.85rem;border-radius:10px;font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;transition:all 0.2s;margin-top:0.5rem;}
+.btn-primary:hover{background:#00d4b8;transform:translateY(-1px);}
+.pix-box{background:var(--surface);border:2px solid var(--accent);border-radius:12px;padding:1.5rem;text-align:center;animation:glow 2s infinite;}
+.pix-key-label{font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;}
+.pix-key{font-family:'Space Mono',monospace;font-size:1.05rem;color:var(--accent);background:rgba(0,245,212,0.07);border:1px solid rgba(0,245,212,0.2);border-radius:8px;padding:0.75rem 1rem;margin:0.5rem 0 0.8rem;word-break:break-all;cursor:pointer;transition:all 0.2s;user-select:all;}
+.pix-key:hover{background:rgba(0,245,212,0.14);}
+.pix-amount{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--accent);letter-spacing:2px;}
+.pix-amount-label{font-size:0.75rem;color:var(--muted);margin-bottom:0.4rem;}
+.copy-btn{background:var(--accent);color:var(--bg);border:none;padding:0.6rem 1.5rem;border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.2s;margin-top:0.4rem;}
+.copy-btn:hover{background:#00d4b8;}
+.pix-steps{margin:1.5rem 0 0;text-align:left;}
+.pix-step{display:flex;gap:0.8rem;align-items:flex-start;margin-bottom:0.8rem;}
+.step-num{background:rgba(0,245,212,0.1);border:1px solid rgba(0,245,212,0.25);color:var(--accent);width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;flex-shrink:0;margin-top:2px;}
+.step-text{font-size:0.82rem;color:var(--muted);line-height:1.5;}
+.step-text strong{color:var(--text);}
+.status-pending{background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.3);color:var(--accent2);border-radius:8px;padding:0.8rem 1rem;font-size:0.82rem;display:flex;align-items:center;gap:0.7rem;margin-top:1.2rem;}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);animation:pulse 1.5s infinite;flex-shrink:0;}
+.fraud-note{margin-top:1rem;background:rgba(255,214,10,0.08);border:1px solid rgba(255,214,10,0.28);border-radius:12px;padding:1rem 1.1rem;}
+.fraud-note-title{font-size:0.76rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#ffd60a;margin-bottom:0.45rem;}
+.fraud-note-text{font-size:0.82rem;line-height:1.6;color:#f3f4f6;}
+.fraud-note-text span{color:var(--text);font-weight:700;}
+.success-view{text-align:center;padding:1rem 0;}
+.success-icon{font-size:4rem;margin-bottom:1rem;}
+.success-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--accent);margin-bottom:0.5rem;}
+.success-msg{color:var(--muted);font-size:0.88rem;line-height:1.65;}
+.cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(6px);z-index:500;}
+.cart-overlay.open{display:block;}
+.cart-sidebar{position:fixed;top:0;right:-430px;width:400px;max-width:95vw;height:100%;background:var(--card);border-left:1px solid var(--border);z-index:501;transition:right 0.35s cubic-bezier(0.4,0,0.2,1);display:flex;flex-direction:column;}
+.cart-sidebar.open{right:0;}
+.cart-header{padding:1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+.cart-header h2{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:2px;}
+.cart-body{flex:1;overflow-y:auto;padding:1rem 1.5rem;}
+.cart-empty{text-align:center;padding:3rem 1rem;color:var(--muted);}
+.cart-empty span{font-size:3rem;display:block;margin-bottom:1rem;}
+.cart-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border);}
+.cart-item-img{width:54px;height:54px;object-fit:contain;background:#0a0f1a;border-radius:8px;padding:5px;flex-shrink:0;}
+.cart-item-info{flex:1;}
+.cart-item-name{font-size:0.88rem;font-weight:700;margin-bottom:0.2rem;}
+.cart-item-brand{font-size:0.73rem;color:var(--muted);margin-bottom:0.35rem;}
+.cart-item-price{font-family:'Space Mono',monospace;font-size:0.88rem;color:var(--accent);}
+.cart-item-remove{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;align-self:flex-start;transition:color 0.2s;}
+.cart-item-remove:hover{color:var(--accent2);}
+.cart-footer{padding:1.5rem;border-top:1px solid var(--border);}
+.cart-total-row{display:flex;justify-content:space-between;margin-bottom:1rem;font-size:1rem;}
+.cart-total-row strong{font-family:'Space Mono',monospace;color:var(--accent);font-size:1.2rem;}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card);border:1px solid var(--accent);color:var(--text);padding:0.8rem 1.5rem;border-radius:10px;font-size:0.85rem;font-weight:600;z-index:9999;transition:transform 0.3s ease;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem;display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem;}
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:3rem 2rem 2rem;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;}
+.footer-desc{color:var(--muted);font-size:0.8rem;line-height:1.7;max-width:280px;margin-top:0.5rem;}
+.footer-col h4{font-size:0.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;}
+.footer-col a{display:block;color:var(--muted);text-decoration:none;font-size:0.82rem;margin-bottom:0.5rem;transition:color 0.2s;cursor:pointer;}
+.footer-col a:hover{color:var(--accent);}
+.footer-bottom{text-align:center;padding:1.5rem 2rem;border-top:1px solid var(--border);color:var(--muted);font-size:0.75rem;position:relative;z-index:1;line-height:1.8;}
+.admin-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.93);backdrop-filter:blur(12px);z-index:2000;overflow-y:auto;}
+.admin-overlay.open{display:block;}
+.auth-overlay{display:none;position:fixed;inset:0;background:rgba(3,6,10,0.94);backdrop-filter:blur(14px);z-index:2500;padding:1rem;overflow-y:auto;}
+.auth-overlay.open{display:flex;align-items:center;justify-content:center;}
+.auth-card{background:linear-gradient(180deg,rgba(17,24,39,0.98),rgba(11,16,26,0.98));border:1px solid var(--border);border-radius:22px;max-width:520px;width:100%;padding:2rem;box-shadow:0 30px 60px rgba(0,0,0,0.45);}
+.auth-brand{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem;}
+.auth-brand strong{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--accent);}
+.auth-close{background:var(--surface);border:1px solid var(--border);color:var(--muted);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.auth-close:hover{border-color:var(--accent);color:var(--accent);}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.25rem;}
+.auth-tab{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:0.75rem 1rem;border-radius:10px;cursor:pointer;font-weight:700;font-family:'Syne',sans-serif;transition:all 0.2s;}
+.auth-tab.active{background:rgba(0,245,212,0.12);border-color:rgba(0,245,212,0.35);color:var(--accent);}
+.auth-panel{display:none;}
+.auth-panel.active{display:block;}
+.auth-hint{font-size:0.82rem;color:var(--muted);line-height:1.65;margin-bottom:1rem;}
+.auth-meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:0.85rem;font-size:0.78rem;color:var(--muted);}
+.auth-link{color:var(--accent);cursor:pointer;font-weight:700;}
+.auth-userbar{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;}
+.auth-pill{background:rgba(0,245,212,0.08);border:1px solid rgba(0,245,212,0.18);color:var(--accent);padding:0.35rem 0.75rem;border-radius:999px;font-size:0.72rem;font-weight:700;}
+.admin-panel{max-width:720px;margin:2rem auto;padding:2rem;}
+.admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;}
+.admin-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;color:var(--accent2);}
+.admin-close{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:0.5rem 1rem;border-radius:8px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;transition:all 0.2s;}
+.admin-close:hover{border-color:var(--accent2);color:var(--accent2);}
+.order-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.2rem;margin-bottom:1rem;}
+.order-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.8rem;flex-wrap:wrap;gap:0.5rem;}
+.order-id{font-family:'Space Mono',monospace;font-size:0.8rem;color:var(--muted);}
+.order-status{font-size:0.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:0.3rem 0.7rem;border-radius:4px;}
+.order-status.pending{background:rgba(255,107,53,0.15);color:var(--accent2);border:1px solid rgba(255,107,53,0.3);}
+.order-status.approved{background:rgba(22,163,74,0.15);color:#4ade80;border:1px solid rgba(22,163,74,0.3);}
+.order-status.rejected{background:rgba(220,38,38,0.15);color:#f87171;border:1px solid rgba(220,38,38,0.3);}
+.order-info{font-size:0.84rem;margin-bottom:0.4rem;}
+.order-info span{color:var(--muted);}
+.order-actions{display:flex;gap:0.5rem;margin-top:0.8rem;}
+.btn-approve{background:rgba(22,163,74,0.15);border:1px solid rgba(22,163,74,0.4);color:#4ade80;padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:0.78rem;transition:all 0.2s;}
+.btn-approve:hover{background:rgba(22,163,74,0.3);}
+.btn-reject{background:rgba(220,38,38,0.15);border:1px solid rgba(220,38,38,0.4);color:#f87171;padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:0.78rem;transition:all 0.2s;}
+.btn-reject:hover{background:rgba(220,38,38,0.3);}
+.admin-login{text-align:center;padding:3rem 1rem;}
+.admin-login h3{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:2px;color:var(--accent2);margin-bottom:1.5rem;}
+.no-orders{text-align:center;color:var(--muted);padding:3rem;}
+.divider{height:1px;background:var(--border);margin:0;position:relative;z-index:1;}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:0.8rem;overflow:hidden;transition:all 0.2s;}
+.faq-header{padding:1.2rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;transition:all 0.2s;}
+.faq-header:hover{background:var(--surface);}
+.faq-header h4{font-size:0.9rem;font-weight:700;color:var(--text);margin:0;}
+.faq-toggle{width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:rgba(0,245,212,0.1);border-radius:50%;color:var(--accent);transition:transform 0.3s;flex-shrink:0;}
+.faq-item.open .faq-toggle{transform:rotate(180deg);}
+.faq-content{max-height:0;overflow:hidden;transition:max-height 0.3s ease;padding:0 1.2rem;}
+.faq-item.open .faq-content{max-height:300px;padding:0 1.2rem 1.2rem;}
+.faq-content p{color:var(--muted);font-size:0.85rem;line-height:1.6;margin:0;}
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all 0.3s;cursor:pointer;}
+.blog-card:hover{border-color:rgba(0,245,212,0.45);transform:translateY(-4px);box-shadow:var(--glow);}
+.blog-img{width:100%;height:180px;background:linear-gradient(135deg,#0a0f1a,#151e30);display:flex;align-items:center;justify-content:center;font-size:3rem;overflow:hidden;}
+.blog-body{padding:1.2rem;}
+.blog-tag{font-size:0.65rem;color:var(--accent);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.5rem;}
+.blog-title{font-size:0.95rem;font-weight:700;margin-bottom:0.5rem;color:var(--text);}
+.blog-desc{font-size:0.78rem;color:var(--muted);line-height:1.5;margin-bottom:0.8rem;}
+.blog-link{color:var(--accent);font-size:0.8rem;font-weight:700;text-decoration:none;}
+.social-proof{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;}
+.proof-item{text-align:center;}
+.proof-icon{font-size:2rem;margin-bottom:0.5rem;}
+.proof-text{color:var(--muted);font-size:0.8rem;line-height:1.5;}
+.proof-text strong{color:var(--accent);display:block;margin-top:0.3rem;}
+.coupon-input-wrap{display:flex;gap:0.5rem;margin-bottom:1.5rem;}
+.coupon-input{flex:1;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.7rem 1rem;border-radius:8px;font-family:'Syne',sans-serif;font-size:0.9rem;outline:none;}
+.coupon-input:focus{border-color:var(--accent);}
+.coupon-btn{background:var(--accent3);color:white;border:none;padding:0.7rem 1.5rem;border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.2s;}
+.coupon-btn:hover{background:#6d28d9;}
+.coupon-badge{background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3);color:var(--accent3);padding:0.5rem 1rem;border-radius:8px;font-size:0.78rem;font-weight:700;display:inline-block;}
+.product-badge-360{position:absolute;bottom:12px;left:12px;background:var(--accent3);color:white;padding:0.3rem 0.8rem;border-radius:4px;font-size:0.65rem;font-weight:700;z-index:2;}
+@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center;}.hero-badges{justify-content:center;}.hero-img-wrap{max-height:300px;}nav{display:none;}footer{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}.section-header{flex-direction:column;align-items:flex-start;}.social-proof{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">VAPE<em>CLOUD</em></div>
+  <nav>
+    <a onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Produtos</a>
+  </nav>
+  <div class="auth-userbar">
+    <button class="account-btn" onclick="openAuthOverlay()" id="accountBtn">Minha conta</button>
+    <button class="cart-btn" onclick="openCart()">🛒 Carrinho <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <strong>VAPECLOUD ID</strong>
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <div class="auth-pill">Conta obrigatoria</div>
+        <button class="auth-close" type="button" onclick="handleAuthClose()">Fechar</button>
+      </div>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="authTabRegister" onclick="switchAuthTab('register')">Criar conta</button>
+      <button class="auth-tab" id="authTabLogin" onclick="switchAuthTab('login')">Entrar</button>
+    </div>
+
+    <div class="auth-panel active" id="authRegisterPanel">
+      <div class="auth-hint">Crie sua conta com nome completo, e-mail valido, data de nascimento e senha para acessar o site.</div>
+      <div class="form-group"><label class="form-label">Nome completo</label><input class="form-input" type="text" id="registerFullName" placeholder="Seu nome completo"></div>
+      <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" type="email" id="registerEmail" placeholder="voce@email.com"></div>
+      <div class="form-group"><label class="form-label">Data de nascimento</label><input class="form-input" type="date" id="registerBirthDate"></div>
+      <div class="form-group"><label class="form-label">Senha</label><input class="form-input" type="password" id="registerPassword" placeholder="Minimo de 8 caracteres"></div>
+      <button class="btn-primary" type="button" onclick="registerUser()">Criar conta</button>
+      <div class="auth-meta">
+        <span>Ja tem conta?</span>
+        <span class="auth-link" onclick="switchAuthTab('login')">Entrar agora</span>
+      </div>
+    </div>
+
+    <div class="auth-panel" id="authLoginPanel">
+      <div class="auth-hint">Entre com seu e-mail e senha para liberar compras, carrinho e checkout.</div>
+      <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" type="email" id="loginEmail" placeholder="voce@email.com"></div>
+      <div class="form-group"><label class="form-label">Senha</label><input class="form-input" type="password" id="loginPassword" placeholder="Sua senha"></div>
+      <button class="btn-primary" type="button" onclick="loginUser()">Entrar na conta</button>
+      <div class="auth-meta">
+        <span>Novo por aqui?</span>
+        <span class="auth-link" onclick="switchAuthTab('register')">Criar conta</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO com imagem real do Ignite V80 -->
+<div style="position:relative;z-index:1;">
+<div class="hero">
+  <div class="orb orb1"></div><div class="orb orb2"></div>
+  <div>
+    <div class="hero-tag">✦ Entrega Verificada pelo Vendedor</div>
+    <h1>PODS &amp; VAPES<br><span class="accent-line">PREMIUM BR</span></h1>
+    <p class="hero-sub">Os melhores dispositivos de vaporizaÃ§Ã£o com sabores incrÃ­veis. Pagamento via PIX, entrega rÃ¡pida e aprovada pelo vendedor.</p>
+    <div class="hero-badges">
+      <div class="badge"><div class="dot"></div>Pagamento PIX</div>
+      <div class="badge"><div class="dot"></div>AprovaÃ§Ã£o do Vendedor</div>
+      <div class="badge"><div class="dot"></div>Produtos Originais</div>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQswv1Xrq1HAxMaasFU9V_bi5JbTAJJyg9mRw&s" alt="Ignite V80 Pod Vape">
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<section class="section" id="produtos">
+  <div class="section-header">
+    <div class="section-title">NOSSOS <span>PRODUTOS</span></div>
+    <div class="filter-wrap">
+      <button class="ftab active" onclick="filterProducts('all',this)">Todos</button>
+      <button class="ftab" onclick="filterProducts('pod',this)">Pods</button>
+      <button class="ftab" onclick="filterProducts('kit',this)">Kits</button>
+      <button class="ftab" onclick="filterProducts('acessorios',this)">AcessÃ³rios</button>
+    </div>
+  </div>
+  <div class="grid" id="productsGrid"></div>
+</section>
+
+<div class="divider"></div>
+
+</section>
+
+<div class="divider"></div>
+
+<!-- SOCIAL PROOF -->
+<section class="section">
+  <div class="social-proof">
+    <div class="proof-item">
+      <div class="proof-icon">🛒</div>
+      <div class="proof-text">Ãšltimas compras<strong id="recentBuys">12 pedidos hoje</strong></div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-icon">⭐</div>
+      <div class="proof-text">AvaliaÃ§Ã£o mÃ©dia<strong>4.8/5.0 (234 votos)</strong></div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-icon">🚀</div>
+      <div class="proof-text">Produto mais vendido<strong>Ignite V80 (527 vendas)</strong></div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-icon">✅</div>
+      <div class="proof-text">Clientes satisfeitos<strong>98% aprovaÃ§Ã£o</strong></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BLOG / ARTIGOS -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-title">GUIA <span>VAPECLOUD</span></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));">
+    <div class="blog-card" onclick="openBlog('guide1')">
+      <div class="blog-img">📚</div>
+      <div class="blog-body">
+        <div class="blog-tag">Iniciante</div>
+        <div class="blog-title">Como Usar um Pod Corretamente</div>
+        <div class="blog-desc">Aprenda as melhores prÃ¡ticas para usar seu pod e maximizar a duraÃ§Ã£o da bateria e sabor.</div>
+        <a class="blog-link">Ler Mais →</a>
+      </div>
+    </div>
+    <div class="blog-card" onclick="openBlog('guide2')">
+      <div class="blog-img">⚙️</div>
+      <div class="blog-body">
+        <div class="blog-tag">ManutenÃ§Ã£o</div>
+        <div class="blog-title">Limpeza e ManutenÃ§Ã£o de Pods</div>
+        <div class="blog-desc">Dicas para manter seu dispositivo limpo e funcionando perfeitamente por mais tempo.</div>
+        <a class="blog-link">Ler Mais →</a>
+      </div>
+    </div>
+    <div class="blog-card" onclick="openBlog('guide3')">
+      <div class="blog-img">🔋</div>
+      <div class="blog-body">
+        <div class="blog-tag">TÃ©cnico</div>
+        <div class="blog-title">Entenda Watts, mAh e ResistÃªncia</div>
+        <div class="blog-desc">Desvende os termos tÃ©cnicos e escolha o dispositivo perfeito para vocÃª.</div>
+        <a class="blog-link">Ler Mais →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-header">
+    <div class="section-title">PERGUNTAS <span>FREQUENTES</span></div>
+  </div>
+  <div style="max-width:700px;margin:0 auto;">
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-header">
+        <h4>Como rastrear meu pedido?</h4>
+        <div class="faq-toggle">▼</div>
+      </div>
+      <div class="faq-content">
+        <p>ApÃ³s aprovaÃ§Ã£o do vendedor, vocÃª receberÃ¡ um link de rastreamento via WhatsApp com o cÃ³digo da sua encomenda. O prazo de entrega Ã© de 5 a 10 dias Ãºteis para a maioria das regiÃµes.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-header">
+        <h4>Qual Ã© a garantia dos produtos?</h4>
+        <div class="faq-toggle">▼</div>
+      </div>
+      <div class="faq-content">
+        <p>Todos os nossos produtos contam com garantia de 7 dias contra defeitos de fabricaÃ§Ã£o. Se receber um produto danificado, entre em contato conosco pelo WhatsApp para resolver rapidamente.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-header">
+        <h4>Os produtos sÃ£o originais?</h4>
+        <div class="faq-toggle">▼</div>
+      </div>
+      <div class="faq-content">
+        <p>Sim! Todos os nossos produtos sÃ£o originais importados diretamente dos fabricantes. Cada item vem com embalagem original e certificaÃ§Ã£o de autenticidade.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-header">
+        <h4>VocÃªs fazem parcelamento?</h4>
+        <div class="faq-toggle">▼</div>
+      </div>
+      <div class="faq-content">
+        <p>Sim! Oferecemos parcelamento em atÃ© 3x sem juros no cartÃ£o de crÃ©dito. Para entradas no PIX, temos uma taxa especial para clientes frequentes.</p>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-header">
+        <h4>Qual Ã© o tempo de entrega?</h4>
+        <div class="faq-toggle">▼</div>
+      </div>
+      <div class="faq-content">
+        <p>O tempo mÃ©dio de entrega Ã© de 5 a 10 dias Ãºteis apÃ³s aprovaÃ§Ã£o do pedido. RegiÃµes do nordeste podem ter 2-3 dias adicionais. Frete grÃ¡tis acima de R$ 200!</p>
+      </div>
+    </div>
+
+    <div class="faq-item" onclick="toggleFAQ(this)">
+      <div class="faq-header">
+        <h4>Posso devolver um produto?</h4>
+        <div class="faq-toggle">▼</div>
+      </div>
+      <div class="faq-content">
+        <p>Temos polÃ­tica de devoluÃ§Ã£o de 7 dias para produtos nÃ£o utilizados ou com defeito. O frete de retorno corre por sua conta, mas reembolsamos 100% do valor do produto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:3px;color:var(--accent)">VAPECLOUD BR</div>
+    <div class="footer-desc">Pods e vapes premium com entrega verificada e PIX. Qualidade em cada pedido.</div>
+  </div>
+  <div class="footer-col">
+    <h4>Produtos</h4>
+    <a onclick="filterProducts('pod',null);document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Pods</a>
+    <a onclick="filterProducts('kit',null);document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Kits</a>
+    <a onclick="filterProducts('acessorios',null);document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">AcessÃ³rios</a>
+  </div>
+  <div class="footer-col">
+    <h4>Suporte</h4>
+    <a>WhatsApp</a><a onclick="requestSupportService('rastreamento do pedido')">Rastrear Pedido</a><a onclick="requestSupportService('troca')">Trocas</a>
+  </div>
+</footer>
+<div class="footer-bottom">Â© 2025 VapeCloud BR â€” Todos os direitos reservados.<br>CNPJ: 30.055.293/0001-75<br>R. Eng. Carlos Stevenson, 631 - Nova Campinas, Campinas - SP, 13092-132</div>
+
+<!-- ORDER MODAL -->
+<div class="overlay" id="orderOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeOrder()">✕</button>
+    <div id="orderStep1">
+      <div class="modal-title">FINALIZAR PEDIDO</div>
+      <div class="modal-sub">Preencha seus dados para pagar via PIX.</div>
+      <div class="order-preview" id="orderPreview"></div>
+      <div class="summary-box" id="orderSummary"></div>
+      <div class="form-group" id="flavorGroup"><label class="form-label">Sabor / Variante</label><select class="form-select" id="flavorSelect"></select></div>
+      <div class="form-group" id="qtyGroup"><label class="form-label">Quantidade</label>
+        <select class="form-select" id="qtySelect" onchange="updateSummary()" disabled>
+          <option value="1">1 unidade por compra</option>
+        </select>
+      </div>
+      <div class="coupon-input-wrap" id="couponWrap">
+        <input class="coupon-input" type="text" id="couponCode" placeholder="Tem cupom? Cole aqui..." maxlength="20">
+        <button class="coupon-btn" onclick="applyCoupon()">Aplicar</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Nome Completo</label><input class="form-input" type="text" id="clientName" placeholder="Seu nome completo"></div>
+        <div class="form-group"><label class="form-label">WhatsApp</label><input class="form-input" type="tel" id="clientPhone" placeholder="(11) 99999-9999"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" id="clientEmail" placeholder="seu@email.com"></div>
+      <div class="form-group"><label class="form-label">CPF</label><input class="form-input" type="text" id="clientCPF" placeholder="000.000.000-00" maxlength="14" oninput="this.value=this.value.replace(/\\D/g,'').slice(0,11).replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d)/,'$1.$2').replace(/(\\d{3})(\\d{1,2})$/,'$1-$2');"></div>
+      <div class="form-group"><label class="form-label">CEP</label><input class="form-input" type="text" id="clientCEP" placeholder="00000-000" maxlength="9" oninput="formatCEP(this);" onblur="validateAndCalculateShipping()"></div>
+      <div id="cepMessage" style="font-size:0.75rem;color:var(--muted);margin-top:0.3rem;display:none;"></div>
+      <div class="form-group"><label class="form-label">EndereÃ§o</label><input class="form-input" type="text" id="clientAddr" placeholder="Rua, NÃºmero, Bairro"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Cidade</label><input class="form-input" type="text" id="clientCity" placeholder="Sua cidade"></div>
+        <div class="form-group"><label class="form-label">Estado</label>
+          <select class="form-select" id="clientState">
+            <option value="">Selecione</option>
+            <option>SP</option><option>RJ</option><option>MG</option><option>RS</option><option>PR</option><option>SC</option><option>BA</option><option>GO</option><option>DF</option><option>CE</option><option>PE</option><option>AM</option><option>PA</option><option>MT</option><option>MS</option><option>ES</option><option>RO</option><option>TO</option><option>AC</option><option>RR</option><option>AP</option><option>MA</option><option>PI</option><option>RN</option><option>PB</option><option>AL</option><option>SE</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">ObservaÃ§Ãµes (opcional)</label><textarea class="form-textarea" id="clientObs" placeholder="PreferÃªncias ou observaÃ§Ãµes..."></textarea></div>
+      <button class="btn-primary" onclick="goToPayment()">Ir para Pagamento →</button>
+    </div>
+    <div id="orderStep2" style="display:none">
+      <div class="modal-title">PAGAMENTO DO CARRINHO</div>
+      <div class="modal-sub">O pagamento usa um link e um QR Code atualizados por faixa de valor. Os links podem ser trocados no painel sempre que precisarem.</div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center;margin:1.5rem 0;">
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1.5rem">VALOR A PAGAR</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--accent);letter-spacing:2px;margin-bottom:2rem" id="paymentAmount">R$ 0,00</div>
+        <div id="paymentTierInfo" style="font-size:0.82rem;color:var(--muted);margin:-0.8rem 0 1.5rem;"></div>
+        <div style="display:grid;grid-template-columns:1fr;gap:1rem;"><button class="btn-primary" style="background:rgba(0,245,212,0.15);color:var(--accent);border:2px solid var(--accent);margin:0;" onclick="initiatePixPayment()">Mostrar pagamento desta faixa</button></div>
+      </div>
+      <div class="fraud-note">
+        <div class="fraud-note-title">Aviso sobre analise de fraude</div>
+        <div class="fraud-note-text">Alguns bancos e gateways podem exibir alerta de fraude automaticamente quando identificam <span>primeira compra</span>, <span>valor fora do padrao</span>, <span>dispositivo ou rede novos</span> ou <span>divergencia entre dados do pagador</span>. Isso nao significa fraude confirmada, e sim uma validacao extra de seguranca.</div>
+      </div>
+      <div class="status-pending"><div class="status-dot"></div><span>O cliente paga o valor fechado da faixa e o vendedor confirma no painel.</span></div>
+    </div>
+    <div id="orderStep3" style="display:none">
+      <div class="success-view">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">PEDIDO REGISTRADO!</div>
+        <p class="success-msg">Seu pedido foi salvo com sucesso!<br><br>O <strong style="color:var(--text)">vendedor irÃ¡ verificar</strong> seu pagamento e aprovar o envio.<br>ConfirmaÃ§Ã£o no <strong style="color:var(--text)">WhatsApp</strong>. Obrigado! 🙏</p>
+        <div style="margin-top:2rem;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;font-size:0.82rem;color:var(--muted)">Pedido: <span id="orderIdDisplay" style="color:var(--accent);font-family:'Space Mono',monospace;font-weight:700"></span></div>
+        <button class="btn-primary" style="margin-top:1.5rem" onclick="closeOrder()">Continuar Comprando</button>
+      </div>
+    </div>
+    <div id="orderStep4" style="display:none">
+      <button class="btn-back" onclick="goBackToPayment()" style="margin-bottom:1.5rem;display:flex;align-items:center;gap:0.5rem;background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.9rem;transition:color 0.2s;"><span>←</span> Voltar</button>
+      <div class="modal-title">DADOS DO CARTÃƒO</div>
+      <div class="modal-sub">Preencha as informaÃ§Ãµes do seu cartÃ£o de crÃ©dito com seguranÃ§a.</div>
+      
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin:1.5rem 0;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(135deg,rgba(0,245,212,0.05),rgba(124,58,237,0.05));pointer-events:none;"></div>
+        <div style="position:relative;z-index:1;font-family:'Space Mono',monospace;letter-spacing:2px;font-size:1.3rem;margin-bottom:1.5rem;color:var(--text);" id="cardDisplay">â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢</div>
+        <div style="position:relative;z-index:1;display:grid;grid-template-columns:2fr 1fr;gap:1rem;font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">
+          <div>
+            <div>Titular</div>
+            <div style="color:var(--accent);font-weight:700;margin-top:0.3rem;" id="cardholderDisplay">SEU NOME</div>
+          </div>
+          <div>
+            <div>Validade</div>
+            <div style="color:var(--accent);font-weight:700;margin-top:0.3rem;" id="cardExpiryDisplay">MM/AA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">NÃºmero do CartÃ£o</label>
+        <input class="form-input" type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCardNumber(this);updateCardDisplay();">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Nome do Titular</label>
+        <input class="form-input" type="text" id="cardholderName" placeholder="JOÃƒO SILVA" style="text-transform:uppercase;" oninput="updateCardholderDisplay();">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Vencimento</label>
+          <input class="form-input" type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5" oninput="formatExpiry(this);updateExpiryDisplay();">
+        </div>
+        <div class="form-group">
+          <label class="form-label">CVV</label>
+          <input class="form-input" type="text" id="cardCVV" placeholder="000" maxlength="4" oninput="this.value=this.value.replace(/[^0-9]/g,'');">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">CPF do Titular (sem pontos)</label>
+        <input class="form-input" type="text" id="cardCPF" placeholder="00000000000" maxlength="11" oninput="this.value=this.value.replace(/[^0-9]/g,'');">
+      </div>
+
+      <div style="background:rgba(0,245,212,0.1);border:1px solid rgba(0,245,212,0.3);border-radius:8px;padding:1rem;margin:1.5rem 0;font-size:0.78rem;color:var(--muted);display:flex;gap:0.7rem;align-items:flex-start;">
+        <span style="color:var(--accent);font-weight:700;">🔒</span>
+        <span>Seus dados sÃ£o transmitidos de forma criptografada e segura.</span>
+      </div>
+
+      <button class="btn-primary" style="width:100%;margin-top:1.5rem;" onclick="submitCreditCard()">Confirmar Pagamento</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header"><h2>🛒 CARRINHO</h2><button class="modal-close" onclick="closeCart()">✕</button></div>
+  <div class="cart-body" id="cartBody"><div class="cart-empty"><span>🛒</span>Carrinho vazio</div></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row"><span>Total:</span><strong id="cartTotal">R$ 0,00</strong></div>
+    <button class="btn-primary" onclick="checkoutCart()">Finalizar via PIX →</button>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-header"><div class="admin-title">⚙️ PAINEL DO VENDEDOR</div><button class="admin-close" onclick="closeAdmin()">✕ Fechar</button></div>
+    <div id="adminLogin">
+      <div class="admin-login">
+        <h3>🔐 PAINEL ADMIN</h3>
+        <div class="form-group" style="max-width:300px;margin:0 auto"><label class="form-label">Senha</label><input class="form-input" type="password" id="adminPass" placeholder="Digite a senha" onkeydown="if(event.key==='Enter')loginAdmin()"></div>
+        <button class="btn-primary" style="max-width:200px;margin:1rem auto 0" onclick="loginAdmin()">Entrar</button>
+        <p style="color:#f87171;font-size:0.7rem;margin-top:1rem">⚠️ MÃ¡ximo 5 tentativas. Bloqueio de 15 min apÃ³s limite.</p>
+      </div>
+    </div>
+    <div id="adminOrders" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:1px;color:var(--muted)">PEDIDOS RECEBIDOS</h3>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button onclick="showAdminSection('orders')" style="background:rgba(0,245,212,0.1);border:1px solid rgba(0,245,212,0.3);color:var(--accent);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">📦 Pedidos</button>
+          <button onclick="showAdminSection('payments')" style="background:rgba(0,245,212,0.1);border:1px solid rgba(0,245,212,0.3);color:var(--accent);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">🔗 Links PIX</button>
+          <button onclick="showAdminSection('clients')" style="background:rgba(0,245,212,0.1);border:1px solid rgba(0,245,212,0.3);color:var(--accent);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">👥 Clientes</button>
+          <button onclick="renderActivityLogs()" style="background:rgba(0,245,212,0.1);border:1px solid rgba(0,245,212,0.3);color:var(--accent);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">📋 Logs</button>
+          <button onclick="exportLogs()" style="background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.3);color:var(--accent3);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">📥 Exportar</button>
+          <button onclick="clearOrders()" style="background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.3);color:#f87171;padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">🗑 Limpar</button>
+          <button onclick="logoutAdmin()" style="background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.3);color:var(--accent2);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">🚪 Sair</button>
+        </div>
+      </div>
+      <div id="ordersList"></div>
+    </div>
+    <div id="adminPayments" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:1px;color:var(--muted)">LINKS DE PAGAMENTO</h3>
+          <div style="font-size:0.8rem;color:var(--muted);margin-top:0.25rem;">Atualize o link, o QR ou o copia e cola de cada faixa quando a cobranca expirar.</div>
+        </div>
+        <button onclick="renderPaymentLinksAdmin()" style="background:rgba(0,245,212,0.1);border:1px solid rgba(0,245,212,0.3);color:var(--accent);padding:0.5rem 1rem;border-radius:8px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">Atualizar lista</button>
+      </div>
+      <div id="paymentLinksAdminList"></div>
+    </div>
+    <div id="adminClients" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:1px;color:var(--muted)">📋 CLIENTES</h3>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <button onclick="showClientsTab('recent')" style="background:rgba(0,245,212,0.1);border:1px solid rgba(0,245,212,0.3);color:var(--accent);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">⏱️ Recentes</button>
+          <button onclick="showClientsTab('spending')" style="background:rgba(0,245,212,0.1);border:1px solid rgba(0,245,212,0.3);color:var(--accent);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">💰 Top Clientes</button>
+          <button onclick="showClientsTab('orders')" style="background:rgba(0,245,212,0.1);border:1px solid rgba(0,245,212,0.3);color:var(--accent);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">📦 Mais Pedidos</button>
+          <button onclick="clientManager.exportToCSV()" style="background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.3);color:var(--accent3);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">📥 Exportar CSV</button>
+          <button onclick="logoutAdmin()" style="background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.3);color:var(--accent2);padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:700;">🚪 Sair</button>
+        </div>
+      </div>
+      <div style="margin-bottom:1.5rem;">
+        <div style="display:flex;gap:0.5rem;margin-bottom:1rem;">
+          <input type="text" id="clientSearch" placeholder="Buscar cliente (nome, telefone, email)..." style="flex:1;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.7rem 1rem;border-radius:8px;font-family:'Syne',sans-serif;font-size:0.9rem;outline:none;" oninput="searchClients()">
+          <button onclick="clientManager.loadClients();renderClientsList(clientManager.getClientsByRecent())" style="background:var(--accent);color:var(--bg);border:none;padding:0.7rem 1.5rem;border-radius:8px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:0.75rem;">🔍 Buscar</button>
+        </div>
+        <div id="clientsStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem;"></div>
+      </div>
+      <div id="clientsList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ Copiado!</div>
+
+<script>
+function normalizeMojibake(value){
+  if(typeof value!=='string') return value;
+  if(!/[ÃÂâð]/.test(value)) return value;
+  try{
+    return decodeURIComponent(escape(value));
+  }catch(e){
+    return value;
+  }
+}
+
+function normalizeDeep(value){
+  if(Array.isArray(value)){
+    value.forEach((item,index)=>{value[index]=normalizeDeep(item);});
+    return value;
+  }
+  if(value&&typeof value==='object'){
+    Object.keys(value).forEach((key)=>{value[key]=normalizeDeep(value[key]);});
+    return value;
+  }
+  return normalizeMojibake(value);
+}
+
+function normalizePageText(root=document.body){
+  if(document.title){
+    document.title=normalizeMojibake(document.title);
+  }
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const textNodes=[];
+  while(walker.nextNode()) textNodes.push(walker.currentNode);
+  textNodes.forEach((node)=>{
+    node.nodeValue=normalizeMojibake(node.nodeValue);
+  });
+  root.querySelectorAll('*').forEach((el)=>{
+    ['placeholder','title','aria-label','value'].forEach((attr)=>{
+      if(el.hasAttribute&&el.hasAttribute(attr)){
+        el.setAttribute(attr,normalizeMojibake(el.getAttribute(attr)));
+      }
+    });
+  });
+}
+
+function startMojibakeObserver(){
+  const observer=new MutationObserver((mutations)=>{
+    mutations.forEach((mutation)=>{
+      mutation.addedNodes.forEach((node)=>{
+        if(node.nodeType===Node.TEXT_NODE){
+          node.nodeValue=normalizeMojibake(node.nodeValue);
+        }else if(node.nodeType===Node.ELEMENT_NODE){
+          normalizePageText(node);
+        }
+      });
+    });
+  });
+  observer.observe(document.body,{childList:true,subtree:true});
+}
+
+const IGNITE_B64 = "data:https://archives.lojasnossolar.com.br/images/nossolar/sku/8432/193881_222717_800.webp";
+
+const PRODUCTS = [
+  {id:1,category:'descartavel',brand:'IGNITE',badge:'hot',badgeText:'🔥 Mais Vendido',name:'Ignite V80 DescartÃ¡vel 8000',desc:'8000 puffs, bateria recarregÃ¡vel, display LED, nicotina5%. Sabores exclusivos Icy Mint, Blueberry Ice e Green Apple.',price:119.90,oldPrice:149.90,flavors:['Icy Mint','Blueberry Ice','Green Apple','Watermelon Ice'],img: 'https://pineapplerec.com/wp-content/uploads/2025/10/94.jpg'},
+  {id:2,category:'descartavel',brand:'ELFBAR',badge:'new',badgeText:'✨ Novo',name:'ElfBar BC5000 Blueberry Ice',desc:'5000 puffs, bateria 650mAh recarregÃ¡vel, malha dupla, sabor intenso de mirtilo com gelo.',price:89.90,oldPrice:null,flavors:['Blueberry Ice','Strawberry Ice','Mango Ice','Watermelon'],img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTjfAgvoiPvXBHcmDXSvTL19njXXBXPEFKxA&s'},
+  {id:3,category:'descartavel',brand:'LOST MARY',badge:'sale',badgeText:'💰 Oferta',name:'Lost Mary MO5000 Morango Manga',desc:'5000 puffs recarregÃ¡vel, tela LED de bateria, corpo ergonÃ´mico e sabor tropical marcante.',price:85.00,oldPrice:109.90,flavors:['Strawberry Mango','Blueberry','Peach Ice','Watermelon Cherry'],img:'https://vaporgringo.com/wp-content/uploads/2023/05/91438f6f8230e0cf9004ce0f9b3ad280-1.png'},
+  {id:4,category:'descartavel',brand:'GEEKBAR',badge:'new',badgeText:'✨ Premium',name:'GeekBar Pulse X 25000 Puffs',desc:'25000 puffs, tela dupla animada com starry sky, bateria 800mAh, modo regular e turbo.',price:135.00,oldPrice:169.90,flavors:['Watermelon Ice','Blue Razz Ice','Tropical','Strawberry Ice'],img:'https://cdn.sistemawbuy.com.br/arquivos/61793d4f71e57473a93a378e72c4df88/produtos/66fc335812b55/6bf8c448a48ccd462658574610f1376f-6841c8308b0cc.jpg'},
+  {id:5,category:'descartavel',brand:'RandM',badge:'hot',badgeText:'🔥 RGB',name:'RandM Tornado 9000 Puffs',desc:'9000 puffs, luz RGB colorida, recarga USB-C, malha dupla para vapor denso e sabor real.',price:99.90,oldPrice:null,flavors:['Lychee Ice','Double Apple','Mixed Berry','Passion Fruit'],img:'https://www.ordervape.co.uk/cdn/shop/files/strawberry-watermelon-r-and-m-tornado-9000-disposable-vape-pod.jpg?v=1764701152&width=720?auto=compress&auto=format&fill-color=FFFFFF&fit=fill&fill=solid&w=992&h=558'},
+  {id:6,category:'pod',brand:'SMOK',badge:null,badgeText:null,name:'SMOK Nord 5 Pod System 80W',desc:'80W, tela OLED, bateria 2000mAh, compatÃ­vel com coils Nord 4, ajuste de fluxo de ar.',price:99.90,oldPrice:null,flavors:['Tabaco','Menta Ice','Uva Ice','Frutas Tropicais'],img:'https://www.vapestore.co.uk/cdn/shop/files/smok-nord-5-black.jpg?v=1729047030&width=1000'},
+  {id:7,category:'kit',brand:'VOOPOO',badge:'sale',badgeText:'💰 PromoÃ§Ã£o',name:'VOOPOO DRAG S Pro 80W Kit',desc:'80W, tela TFT colorida, chip GENE Fan 2.0, bateria interna 3000mAh. O melhor kit do mercado.',price:135.00,oldPrice:189.90,flavors:['Kit Completo','Pod 5.5ml Incluso','Cabo USB-C'],img:'https://i0.wp.com/gleevape.com/wp-content/uploads/2024/05/VOOPOO-DRAG-S-18.webp?fit=1000%2C1000&ssl=1'},
+  {id:8,category:'pod',brand:'VAPORESSO',badge:'new',badgeText:'✨ 2024',name:'Vaporesso XROS 4 Mini Pod',desc:'25W, bateria 1000mAh, pod 2ml, ajuste de fluxo de ar lateral, recarga Type-C rÃ¡pida.',price:109.90,oldPrice:139.90,flavors:['Preto','Prata','Azul','Rosa'],img:'assets/products/vaporesso-xros-4-mini-pod.webp'},
+  {id:9,category:'kit',brand:'UWELL',badge:null,badgeText:null,name:'Uwell Caliburn G3 Pro Kit',desc:'35W, bateria 900mAh, tela OLED, 2 modos de saÃ­da, design slim. Perfeito para iniciantes.',price:129.90,oldPrice:null,flavors:['Preto','Azul Cobalto','Cinza Grafite'],img:'assets/products/uwell-caliburn-g3-pro-kit.webp'},
+  {id:10,category:'pod',brand:'ASPIRE',badge:'sale',badgeText:'💰 Desconto',name:'Aspire GoTek X Pod Kit',desc:'40W, bateria 1200mAh, pod 3ml intercambiÃ¡vel, airflow na lateral, design compacto premium.',price:95.00,oldPrice:129.90,flavors:['Preto Fosco','Prata','Azul Royal'],img:'assets/products/aspire-gotek-x-pod-kit.webp'},
+  {id:11,category:'descartavel',brand:'FUME',badge:'hot',badgeText:'🔥 ClÃ¡ssico',name:'Fume Infinity 3500 Puffs',desc:'3500 puffs, design slim e leve, bateria 1500mAh, 12ml de juice prÃ©-carregado, sem botÃ£o.',price:69.90,oldPrice:null,flavors:['Tropical Punch','Blue Razz','Watermelon Cantaloupe','Peach Ice'],img:'assets/products/fume-infinity-3500.webp'},
+  {id:12,category:'descartavel',brand:'HYDE',badge:null,badgeText:null,name:'Hyde Rebel Pro 5000 Puffs',desc:'5000 puffs, bateria 600mAh recarregÃ¡vel, 13ml de e-liquid, 50mg nicotina, Type-C.',price:79.90,oldPrice:null,flavors:['Aloe Grape','Strawberry Banana','Blue Razz Ice','Lemon Crumble'],img:'assets/products/hyde-rebel-pro-5000.jpg'},
+  {id:13,category:'acessorios',brand:'SMOK',badge:'new',badgeText:'✨ Novo',name:'Kit Coils Replacement SMOK Premium',desc:'5 coils de reposiÃ§Ã£o para pods SMOK, compatÃ­vel com Nord 4 e Nord 5, malha dupla premium para sabor intenso.',price:35.90,oldPrice:49.90,flavors:['Malha Dupla 0.8Î©','Malha Dupla 1.2Î©','CerÃ¢mica 1.4Î©','Pack Variado'],img:'assets/products/kit-coils-smok-premium.jpg'},
+  {id:14,category:'acessorios',brand:'LÃQUIDO PREMIUM',badge:'hot',badgeText:'🔥 Sabor',name:'Juice Premium Salt Nic 30ml',desc:'30ml de e-liquid premium com nicotina de sal, 35-50mg, sabores intensos e duradouros. CompatÃ­vel com todos os pods.',price:45.90,oldPrice:64.90,flavors:['Morango Banana','Blue Razz Ice','Mango Tropical','Cafe Gourmet','Uva Ice'],img:'assets/products/juice-premium-salt-nic-30ml.webp'},
+  {id:15,category:'acessorios',brand:'BASEUS',badge:null,badgeText:null,name:'Carregador USB-C Super RÃ¡pido',desc:'Carregador 65W com USB-C, compatÃ­vel com todos os pods recarregÃ¡veis. Carregamento ultra rÃ¡pido em 45 minutos.',price:29.90,oldPrice:39.90,flavors:['Branco','Preto','Azul','Cinza'],img:'assets/products/carregador-usb-c-super-rapido.webp'},
+  {id:16,category:'acessorios',brand:'NILLKIN',badge:'sale',badgeText:'💰 Oferta',name:'Case Premium HardBox de ProteÃ§Ã£o',desc:'Estojo de proteÃ§Ã£o rÃ­gido para guardar e transportar pods e vapes, a prova de quedas e impactos, material premium.',price:59.90,oldPrice:79.90,flavors:['Preto Matte','Azul Navy','Vermelho Bold','Cinza FumÃª'],img:'assets/products/case-premium-hardbox-protecao.webp'},
+  {id:17,category:'acessorios',brand:'ANKER',badge:'hot',badgeText:'🔥 PortÃ¡til',name:'Power Bank 5000mAh USB-C Type-C',desc:'Bateria externa portÃ¡til 5000mAh, recarrega pods 2 vezes, design compacto e leve, entrada/saÃ­da USB-C bidireciional.',price:89.90,oldPrice:119.90,flavors:['Preto Classic','Prata MetÃ¡lica','Rose Gold','Azul Oceano'],img:'assets/products/power-bank-5000mah-usb-c.webp'}
+];
+
+const PAYMENT_TIERS = [
+  {id:'tier_100',minTotal:100,payAmount:93.87,label:'Acima de R$ 100,00 paga R$ 93,87'},
+  {id:'tier_150',minTotal:150,payAmount:147.51,label:'Acima de R$ 150,00 paga R$ 147,51'},
+  {id:'tier_200',minTotal:200,payAmount:189.99,label:'Acima de R$ 200,00 paga R$ 189,99'},
+  {id:'tier_250',minTotal:250,payAmount:237.89,label:'Acima de R$ 250,00 paga R$ 237,89'},
+  {id:'tier_300',minTotal:300,payAmount:289.75,label:'Acima de R$ 300,00 paga R$ 289,75'},
+  {id:'tier_350',minTotal:350,payAmount:343.07,label:'Acima de R$ 350,00 paga R$ 343,07'},
+  {id:'tier_400',minTotal:400,payAmount:378.93,label:'Acima de R$ 400,00 paga R$ 378,93'}
+];
+const PAYMENT_LINK_STORAGE_KEY='vapePaymentLinks';
+const DEFAULT_PAYMENT_LINKS=PAYMENT_TIERS.reduce((acc,tier)=>{acc[tier.id]={paymentLink:'',qrCodeImage:'',pixCode:'',updatedAt:''};return acc;},{});
+let paymentLinkConfigsCache={...DEFAULT_PAYMENT_LINKS};
+const MAX_CART_ITEMS=3;
+
+let cart=JSON.parse(localStorage.getItem('vapeCart')||'[]'),orders=JSON.parse(localStorage.getItem('vapeOrders')||'[]'),currentProduct=null,currentOrderId=null,appliedCoupon=null,currentCheckoutContext='single',currentCheckoutTier=null;
+const USER_STORAGE_KEY='vapeUsers';
+const USER_SESSION_KEY='vapeCurrentUser';
+const CHECKOUT_DRAFT_KEY='vapeCheckoutDraft';
+const ADMIN_BOOTSTRAP_USER={
+  fullName:'Felipe Amorim',
+  email:'paulinholoko@gmail.com',
+  birthDate:'1990-01-01',
+  password:'frezze)%)%'
+};
+
+const COUPONS={PROMO10:{discount:0.1,label:'10% OFF'},FRETE:{discount:0,freteFree:true,label:'Frete GrÃ¡tis'},VIP20:{discount:0.2,label:'20% OFF VIP'}};
+normalizeDeep(PRODUCTS);
+normalizeDeep(COUPONS);
+normalizeDeep(PAYMENT_TIERS);
+normalizeDeep(DEFAULT_PAYMENT_LINKS);
+
+function getStoredUsers(){
+  const users=JSON.parse(localStorage.getItem(USER_STORAGE_KEY)||'[]');
+  return Array.isArray(users)?users.map((user)=>({
+    ...user,
+    email:normalizeEmail(user.email)
+  })):[];
+}
+
+function saveStoredUsers(users){
+  const uniqueUsers=[];
+  const seenEmails=new Set();
+  users.forEach((user)=>{
+    const normalizedEmail=normalizeEmail(user.email);
+    if(!normalizedEmail||seenEmails.has(normalizedEmail)) return;
+    seenEmails.add(normalizedEmail);
+    uniqueUsers.push({
+      ...user,
+      email:normalizedEmail
+    });
+  });
+  localStorage.setItem(USER_STORAGE_KEY,JSON.stringify(uniqueUsers));
+}
+
+function getCurrentUser(){
+  return JSON.parse(localStorage.getItem(USER_SESSION_KEY)||'null');
+}
+
+function setCurrentUser(user){
+  localStorage.setItem(USER_SESSION_KEY,JSON.stringify(user));
+}
+
+function clearCurrentUser(){
+  localStorage.removeItem(USER_SESSION_KEY);
+}
+
+function normalizeEmail(email){
+  return String(email||'').trim().toLowerCase();
+}
+
+function isValidEmail(email){
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(email));
+}
+
+function getCheckoutDraft(){
+  const draft=JSON.parse(localStorage.getItem(CHECKOUT_DRAFT_KEY)||'{}');
+  return draft&&typeof draft==='object'?draft:{};
+}
+
+function saveCheckoutDraft(){
+  const fieldIds=['clientName','clientPhone','clientEmail','clientCPF','clientCEP','clientAddr','clientCity','clientState','clientObs'];
+  const draft=fieldIds.reduce((acc,id)=>{
+    const el=document.getElementById(id);
+    if(el) acc[id]=el.value||'';
+    return acc;
+  },{});
+  localStorage.setItem(CHECKOUT_DRAFT_KEY,JSON.stringify(draft));
+}
+
+function restoreCheckoutDraft(){
+  const draft=getCheckoutDraft();
+  Object.entries(draft).forEach(([id,value])=>{
+    const el=document.getElementById(id);
+    if(el&&typeof value==='string'){
+      el.value=value;
+    }
+  });
+}
+
+function bindPersistentFields(){
+  ['clientName','clientPhone','clientEmail','clientCPF','clientCEP','clientAddr','clientCity','clientState','clientObs'].forEach((id)=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    ['input','change','blur'].forEach((eventName)=>{
+      el.addEventListener(eventName,saveCheckoutDraft);
+    });
+  });
+}
+
+function isAdult(birthDate){
+  if(!birthDate) return false;
+  const birth=new Date(`${birthDate}T00:00:00`);
+  if(Number.isNaN(birth.getTime())) return false;
+  const today=new Date();
+  let age=today.getFullYear()-birth.getFullYear();
+  const hasHadBirthday=(today.getMonth()>birth.getMonth())||(today.getMonth()===birth.getMonth()&&today.getDate()>=birth.getDate());
+  if(!hasHadBirthday) age-=1;
+  return age>=18;
+}
+
+async function hashUserPassword(password){
+  const data=new TextEncoder().encode(`user-auth::${password}`);
+  const hashBuffer=await crypto.subtle.digest('SHA-256',data);
+  return Array.from(new Uint8Array(hashBuffer)).map((byte)=>byte.toString(16).padStart(2,'0')).join('');
+}
+
+async function ensureAdminBootstrapUser(){
+  const users=getStoredUsers();
+  const adminEmail=normalizeEmail(ADMIN_BOOTSTRAP_USER.email);
+  const existingAdmin=users.find((user)=>user.email===adminEmail);
+  const passwordHash=await hashUserPassword(ADMIN_BOOTSTRAP_USER.password);
+
+  if(existingAdmin){
+    if(existingAdmin.passwordHash!==passwordHash||existingAdmin.fullName!==ADMIN_BOOTSTRAP_USER.fullName){
+      existingAdmin.fullName=ADMIN_BOOTSTRAP_USER.fullName;
+      existingAdmin.birthDate=ADMIN_BOOTSTRAP_USER.birthDate;
+      existingAdmin.passwordHash=passwordHash;
+      saveStoredUsers(users);
+    }
+    return;
+  }
+
+  users.push({
+    id:`ADM-${Date.now().toString().slice(-8)}`,
+    fullName:ADMIN_BOOTSTRAP_USER.fullName,
+    email:adminEmail,
+    birthDate:ADMIN_BOOTSTRAP_USER.birthDate,
+    passwordHash,
+    createdAt:new Date().toISOString()
+  });
+  saveStoredUsers(users);
+}
+
+function switchAuthTab(tab){
+  document.getElementById('authTabRegister').classList.toggle('active',tab==='register');
+  document.getElementById('authTabLogin').classList.toggle('active',tab==='login');
+  document.getElementById('authRegisterPanel').classList.toggle('active',tab==='register');
+  document.getElementById('authLoginPanel').classList.toggle('active',tab==='login');
+}
+
+function openAuthOverlay(tab='register'){
+  switchAuthTab(tab);
+  document.getElementById('authOverlay').classList.add('open');
+}
+
+function closeAuthOverlay(){
+  document.getElementById('authOverlay').classList.remove('open');
+}
+
+function handleAuthClose(){
+  if(getCurrentUser()){
+    closeAuthOverlay();
+    return;
+  }
+  switchAuthTab('login');
+  closeAuthOverlay();
+}
+
+function updateAccountUI(){
+  const accountBtn=document.getElementById('accountBtn');
+  const user=getCurrentUser();
+  if(!accountBtn) return;
+  if(user){
+    const firstName=(user.fullName||'Conta').split(' ')[0];
+    accountBtn.textContent=`Conta: ${firstName}`;
+    accountBtn.onclick=()=>logoutUser();
+    accountBtn.title='Clique para sair da conta';
+  }else{
+    accountBtn.textContent='Minha conta';
+    accountBtn.onclick=()=>openAuthOverlay('register');
+    accountBtn.title='Criar conta ou entrar';
+  }
+}
+
+async function registerUser(){
+  const fullName=document.getElementById('registerFullName').value.trim();
+  const email=normalizeEmail(document.getElementById('registerEmail').value);
+  const birthDate=document.getElementById('registerBirthDate').value;
+  const password=document.getElementById('registerPassword').value;
+
+  if(fullName.split(/\s+/).length<2){
+    showToast('Informe nome completo.');
+    return;
+  }
+  if(!isValidEmail(email)){
+    showToast('Informe um e-mail valido.');
+    return;
+  }
+  if(!isAdult(birthDate)){
+    showToast('Cadastro disponivel apenas para maiores de 18 anos.');
+    return;
+  }
+  if(password.length<8){
+    showToast('A senha precisa ter pelo menos 8 caracteres.');
+    return;
+  }
+
+  const users=getStoredUsers();
+  if(users.some((user)=>user.email===email)){
+    showToast('Ja existe uma conta com esse e-mail.');
+    switchAuthTab('login');
+    document.getElementById('loginEmail').value=email;
+    return;
+  }
+
+  const newUser={
+    id:`USR-${Date.now().toString().slice(-8)}`,
+    fullName,
+    email,
+    birthDate,
+    passwordHash:await hashUserPassword(password),
+    createdAt:new Date().toISOString()
+  };
+
+  users.push(newUser);
+  saveStoredUsers(users);
+  setCurrentUser({id:newUser.id,fullName:newUser.fullName,email:newUser.email,birthDate:newUser.birthDate});
+  saveCheckoutDraft();
+  updateAccountUI();
+  closeAuthOverlay();
+  showToast('Conta criada com sucesso.');
+}
+
+async function loginUser(){
+  const email=normalizeEmail(document.getElementById('loginEmail').value);
+  const password=document.getElementById('loginPassword').value;
+
+  if(!isValidEmail(email)){
+    showToast('Informe um e-mail valido.');
+    return;
+  }
+  if(!password){
+    showToast('Digite sua senha.');
+    return;
+  }
+
+  const users=getStoredUsers();
+  const user=users.find((item)=>item.email===email);
+  if(!user){
+    showToast('Conta nao encontrada.');
+    return;
+  }
+
+  const passwordHash=await hashUserPassword(password);
+  if(user.passwordHash!==passwordHash){
+    showToast('Senha incorreta.');
+    return;
+  }
+
+  setCurrentUser({id:user.id,fullName:user.fullName,email:user.email,birthDate:user.birthDate});
+  updateAccountUI();
+  closeAuthOverlay();
+  showToast('Login realizado com sucesso.');
+}
+
+function logoutUser(){
+  clearCurrentUser();
+  updateAccountUI();
+  openAuthOverlay('login');
+  showToast('Voce saiu da conta.');
+}
+
+function ensureAuthenticated(action='continuar'){
+  if(getCurrentUser()) return true;
+  openAuthOverlay('register');
+  showToast(`Crie sua conta ou entre para ${action}.`);
+  return false;
+}
+
+function updateSummary(){
+  if(currentCheckoutContext==='cart'){
+    const subtotal=getCartSubtotal();
+    const itemCount=getCartItemCount();
+    const paymentTier=getPaymentTierForTotal(subtotal);
+    document.getElementById('orderPreview').innerHTML=`
+      <div style="width:72px;height:72px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#0a0f1a;color:var(--accent);font-size:1.6rem;">🛒</div>
+      <div><div class="order-preview-brand">CARRINHO FECHADO</div><div class="order-preview-name">${itemCount} itens selecionados</div><div style="color:var(--accent);font-family:'Space Mono',monospace;font-size:0.9rem;margin-top:0.3rem">${formatMoney(subtotal)}</div></div>`;
+
+    let summaryHTML=cart.map((item)=>`
+      <div class="summary-row"><span>${item.name} <span style="color:var(--muted)">x${item.qty}</span></span><span>${formatMoney(item.price*item.qty)}</span></div>
+    `).join('');
+    summaryHTML+=`<div class="summary-row"><span style="color:var(--muted)">Total dos produtos</span><span>${formatMoney(subtotal)}</span></div>`;
+    summaryHTML+=`<div class="summary-row"><span style="color:var(--muted)">Limite do carrinho</span><span>Ate ${MAX_CART_ITEMS} itens</span></div>`;
+    summaryHTML+=`<div class="summary-row total"><span>TOTAL PIX</span><span>${paymentTier?formatMoney(paymentTier.payAmount):'Aguardando faixa'}</span></div>`;
+    summaryHTML+=`<div style="margin-top:0.8rem;font-size:0.75rem;color:var(--muted);">${paymentTier?paymentTier.label:'Seu carrinho precisa passar de R$ 100,00 para gerar o pagamento.'}</div>`;
+    document.getElementById('orderSummary').innerHTML=summaryHTML;
+    return;
+  }
+
+  if(!currentProduct)return;
+}
+
+function applyCoupon(){
+  const code=document.getElementById('couponCode').value.toUpperCase().trim();
+  if(!code){alert('Digite um cupom vÃ¡lido');return;}
+  if(!COUPONS[code]){alert('❌ Cupom invÃ¡lido ou expirado');document.getElementById('couponCode').value='';return;}
+  appliedCoupon=code;
+  document.getElementById('couponCode').value='';
+  updateSummary();
+  showToast(`✅ Cupom ${code} aplicado!`);
+}
+
+function removeCoupon(){
+  appliedCoupon=null;
+  updateSummary();
+  showToast('Cupom removido');
+}
+
+function toggleFAQ(el){
+  el.classList.toggle('open');
+}
+
+function openBlog(id){
+  const blogs={
+    guide1:{title:'Como Usar um Pod Corretamente',content:'1. Carregue totalmente a bateria antes do primeiro uso\n2. FaÃ§a apenas tragadas curtas (2-3 segundos)\n3. Deixe o pod descansar alguns minutos entre usos\n4. Evite deixar o pod vazio por muito tempo\n5. Armazene em local fresco e seco'},
+    guide2:{title:'Limpeza e ManutenÃ§Ã£o de Pods',content:'1. Limpe o conector com um lenÃ§o seco regularmente\n2. Use Ã¡lcool isopropÃ­lico para conexÃµes sujas\n3. NÃ£o immerse completamente em Ã¡gua\n4. Verifique se nÃ£o hÃ¡ vazamentos semanalmente\n5. Substitua o coil a cada 2-3 semanas para melhor sabor'},
+    guide3:{title:'Entenda Watts, mAh e ResistÃªncia',content:'WATTS: PotÃªncia do dispositivo. Mais watts = mais vapor\nmAh: Capacidade da bateria. Quanto maior, mais tempo de uso\nOHMS (Î©): ResistÃªncia do coil. Maior resistÃªncia = menos calor\n\nDica: Iniciantes devem usar de 20-40W com resistÃªncia alta (1.0-1.2Î©)'}
+  };
+  
+  const blog=blogs[id];
+  const contentFormatted=blog.content.split('\\n').map(l=>`<p style="margin:0.5rem 0;color:var(--muted);font-size:0.85rem;line-height:1.6">${l}</p>`).join('');
+  alert(`${blog.title}\\n\\n${blog.content}`);
+}
+function makeCard(p){
+  return `<div class="pcard" data-category="${p.category}" data-id="${p.id}">
+    ${p.badge?`<span class="pbadge ${p.badge}">${p.badgeText}</span>`:''}
+    ${'147'.includes(p.id.toString())?`<span class="product-badge-360">📹 VÃ­deo</span>`:''}
+    <div class="pimg">
+      <img src="${p.img}" alt="${p.name}" loading="lazy"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="fallback" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">💨</div>
+    </div>
+    <div class="pbody">
+      <div class="pbrand">${p.brand}</div>
+      <div class="pname">${p.name}</div>
+      <div class="pdesc">${p.desc}</div>
+      <div class="pflavors">${p.flavors.map(f=>`<span class="fchip">${f}</span>`).join('')}</div>
+      <div class="pfooter">
+        <div class="pprice-wrap">
+          ${p.oldPrice?`<span class="pprice-old">R$ ${p.oldPrice.toFixed(2).replace('.',',')}</span>`:''}
+          <span class="pprice">R$ ${p.price.toFixed(2).replace('.',',')}</span>
+        </div>
+        <button class="buy-btn" onclick="openOrder(${p.id})">Adicionar</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderProducts(list){document.getElementById('productsGrid').innerHTML=list.map(makeCard).join('');}
+renderProducts(PRODUCTS);
+
+function filterProducts(cat,btn){
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderProducts(cat==='all'?PRODUCTS:PRODUCTS.filter(p=>p.category===cat));
+}
+
+async function validateAndCalculateShipping(){
+  const cepInput=document.getElementById('clientCEP');
+  const cep=cepInput.value.trim();
+  const messageEl=document.getElementById('cepMessage');
+  
+  if(!cep){
+    currentShippingFee=15;
+    messageEl.style.display='none';
+    updateSummary();
+    return;
+  }
+  
+  messageEl.style.display='block';
+  messageEl.textContent='⏳ Validando CEP...';
+  messageEl.style.color='var(--muted)';
+  
+  try{
+    const result=await getShippingFeeByCEP(cep);
+    if(result.valid){
+      currentShippingFee=result.fee;
+      messageEl.textContent=`✅ Frete para ${result.state}: R$ ${result.fee.toFixed(2).replace('.',',')}`;
+      messageEl.style.color='#4ade80';
+      updateSummary();
+    }else{
+      currentShippingFee=15;
+      messageEl.textContent=result.message;
+      messageEl.style.color='#f87171';
+      updateSummary();
+    }
+  }catch(error){
+    console.error('Erro ao validar CEP:',error);
+    currentShippingFee=15;
+    messageEl.textContent='⚠️ Erro ao validar CEP. Usando frete padrÃ£o.';
+    messageEl.style.color='#f87171';
+    updateSummary();
+  }
+}
+
+function formatMoney(value){
+  return `R$ ${Number(value||0).toFixed(2).replace('.',',')}`;
+}
+
+function saveCart(){
+  localStorage.setItem('vapeCart',JSON.stringify(cart));
+}
+
+function mergePaymentConfigs(saved){
+  return Object.keys(DEFAULT_PAYMENT_LINKS).reduce((acc,key)=>{
+    const visualKey=key.replace('tier_','faixa_');
+    acc[key]={...DEFAULT_PAYMENT_LINKS[key],...((saved&&saved[key])||{}),...((saved&&saved[visualKey])||{})};
+    return acc;
+  },{});
+}
+
+function normalizePaymentConfigPayload(payload){
+  if(payload&&typeof payload==='object'&&payload.tiers&&typeof payload.tiers==='object'){
+    return {
+      version:payload.version||1,
+      updatedAt:payload.updatedAt||'',
+      tiers:mergePaymentConfigs(payload.tiers)
+    };
+  }
+
+  return {
+    version:1,
+    updatedAt:'',
+    tiers:mergePaymentConfigs(payload||{})
+  };
+}
+
+function serializePaymentConfigPayload(configs,updatedAt=''){
+  const tiers=Object.entries(mergePaymentConfigs(configs)).reduce((acc,[key,value])=>{
+    acc[key.replace('tier_','faixa_')]=value;
+    return acc;
+  },{});
+
+  return {
+    version:1,
+    updatedAt,
+    tiers
+  };
+}
+
+function getPaymentLinkConfigs(){
+  return mergePaymentConfigs(paymentLinkConfigsCache);
+}
+
+async function loadPaymentLinkConfigs(){
+  try{
+    if(window.location.protocol!=='file:'){
+      const response=await fetch('/api/payment-configs',{cache:'no-store'});
+      if(response.ok){
+        const payload=await response.json();
+        paymentLinkConfigsCache=normalizePaymentConfigPayload(payload.configs||{}).tiers;
+        localStorage.setItem(PAYMENT_LINK_STORAGE_KEY,JSON.stringify(paymentLinkConfigsCache));
+        return paymentLinkConfigsCache;
+      }
+    }
+  }catch(error){}
+
+  try{
+    const saved=JSON.parse(localStorage.getItem(PAYMENT_LINK_STORAGE_KEY)||'{}');
+    paymentLinkConfigsCache=mergePaymentConfigs(saved);
+  }catch(error){
+    paymentLinkConfigsCache={...DEFAULT_PAYMENT_LINKS};
+  }
+  return paymentLinkConfigsCache;
+}
+
+async function savePaymentLinkConfigs(configs){
+  paymentLinkConfigsCache=mergePaymentConfigs(configs);
+  localStorage.setItem(PAYMENT_LINK_STORAGE_KEY,JSON.stringify(paymentLinkConfigsCache));
+
+  if(window.location.protocol==='file:'){
+    return paymentLinkConfigsCache;
+  }
+
+  const response=await fetch('/api/payment-configs',{
+    method:'PUT',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({configs:serializePaymentConfigPayload(paymentLinkConfigsCache,new Date().toLocaleString('pt-BR'))})
+  });
+
+  if(!response.ok){
+    throw new Error('Nao foi possivel salvar o arquivo de pagamento.');
+  }
+
+  const payload=await response.json();
+  paymentLinkConfigsCache=mergePaymentConfigs(payload.configs||paymentLinkConfigsCache);
+  localStorage.setItem(PAYMENT_LINK_STORAGE_KEY,JSON.stringify(paymentLinkConfigsCache));
+  return paymentLinkConfigsCache;
+}
+
+function getCartItemCount(){
+  return cart.reduce((sum,item)=>sum+(item.qty||0),0);
+}
+
+function getCartSubtotal(){
+  return cart.reduce((sum,item)=>sum+((item.price||0)*(item.qty||0)),0);
+}
+
+function getPaymentTierForTotal(total){
+  const eligible=PAYMENT_TIERS.filter((tier)=>total>=tier.minTotal);
+  return eligible.length?eligible[eligible.length-1]:null;
+}
+
+function addToCart(id){
+  const product=PRODUCTS.find((item)=>item.id===id);
+  if(!product) return;
+
+  if(getCartItemCount()>=MAX_CART_ITEMS){
+    showToast(`O carrinho permite no maximo ${MAX_CART_ITEMS} produtos.`);
+    openCart();
+    return;
+  }
+
+  const existing=cart.find((item)=>item.productId===id);
+  if(existing){
+    existing.qty+=1;
+  }else{
+    cart.push({
+      productId:product.id,
+      name:product.name,
+      brand:product.brand,
+      price:product.price,
+      img:product.img,
+      flavor:(product.flavors&&product.flavors.length?product.flavors[0]:'PadrÃ£o'),
+      qty:1
+    });
+  }
+
+  saveCart();
+  renderCart();
+  updateCartCount();
+  openCart();
+  showToast(`${product.name} adicionado ao carrinho.`);
+}
+
+function changeCartQty(productId,delta){
+  const item=cart.find((entry)=>entry.productId===productId);
+  if(!item) return;
+  if(delta>0&&getCartItemCount()>=MAX_CART_ITEMS){
+    showToast(`O carrinho permite no maximo ${MAX_CART_ITEMS} produtos.`);
+    return;
+  }
+  item.qty=Math.max(1,(item.qty||1)+delta);
+  saveCart();
+  renderCart();
+  updateCartCount();
+}
+
+function openOrder(id){
+  addToCart(id);
+}
+
+function populateCheckoutUserFields(){
+  const currentUser=getCurrentUser();
+  restoreCheckoutDraft();
+  if(!currentUser) return;
+  if(!document.getElementById('clientName').value){
+    document.getElementById('clientName').value=currentUser.fullName||'';
+  }
+  if(!document.getElementById('clientEmail').value){
+    document.getElementById('clientEmail').value=currentUser.email||'';
+  }
+  saveCheckoutDraft();
+}
+
+function openCheckoutModal(){
+  if(typeof closePixStatusBox==='function'){
+    closePixStatusBox();
+  }
+  document.getElementById('orderOverlay').classList.add('open');
+  ['orderStep1','orderStep2','orderStep3','orderStep4'].forEach((s,i)=>document.getElementById(s).style.display=i===0?'block':'none');
+  document.getElementById('couponCode').value='';
+  document.getElementById('couponWrap').style.display='none';
+  document.getElementById('flavorGroup').style.display='none';
+  document.getElementById('qtyGroup').style.display='none';
+  populateCheckoutUserFields();
+  updateSummary();
+}
+
+function closeOrder(){
+  if(typeof closePixStatusBox==='function'){
+    closePixStatusBox();
+  }
+  document.getElementById('orderOverlay').classList.remove('open');
+  currentProduct=null;
+  appliedCoupon=null;
+  currentCheckoutContext='single';
+  currentCheckoutTier=null;
+  currentOrderId=null;
+  document.getElementById('couponWrap').style.display='';
+}
+let currentShippingFee=15;
+
+function goToPayment(){
+  const name=document.getElementById('clientName').value.trim(),phone=document.getElementById('clientPhone').value.trim(),addr=document.getElementById('clientAddr').value.trim(),city=document.getElementById('clientCity').value.trim(),state=document.getElementById('clientState').value,email=document.getElementById('clientEmail').value.trim(),cpf=document.getElementById('clientCPF').value.trim(),cep=document.getElementById('clientCEP').value.trim();
+  if(!name||!phone||!addr||!city||!state||!email||!cpf||!cep){showToast('Preencha todos os campos, inclusive CPF e CEP.');return;}
+  saveCheckoutDraft();
+
+  const itemCount=getCartItemCount();
+  const subtotal=getCartSubtotal();
+  const paymentTier=getPaymentTierForTotal(subtotal);
+  const obs=document.getElementById('clientObs').value;
+
+  if(typeof closePixStatusBox==='function'){
+    closePixStatusBox();
+  }
+
+  if(itemCount<1){showToast('Adicione ao menos 1 item ao carrinho.');return;}
+  if(itemCount>MAX_CART_ITEMS){showToast(`O carrinho permite no maximo ${MAX_CART_ITEMS} produtos.`);return;}
+  if(!paymentTier){showToast('O total do carrinho precisa passar de R$ 100,00.');return;}
+
+  currentCheckoutTier=paymentTier;
+  currentOrderId='VC-'+Date.now().toString().slice(-6);
+  orders=JSON.parse(localStorage.getItem('vapeOrders')||'[]');
+  orders.push({
+    id:currentOrderId,
+    product:`Carrinho com ${itemCount} itens`,
+    items:cart.map((item)=>({...item})),
+    itemCount,
+    rawTotal:subtotal,
+    paymentTierId:paymentTier.id,
+    paymentTierLabel:paymentTier.label,
+    img:'[cart]',
+    brand:'CARRINHO',
+    category:'cart',
+    flavor:'Misto',
+    qty:itemCount,
+    obs,
+    coupon:appliedCoupon,
+    client:{name,phone,email,document:cpf,addr:`${addr}, ${city} - ${state}`,cep},
+    total:paymentTier.payAmount,
+    paymentMethod:'pix',
+    paymentStatus:'pending',
+    status:'awaiting_payment',
+    date:new Date().toLocaleString('pt-BR')
+  });
+  localStorage.setItem('vapeOrders',JSON.stringify(orders));
+
+  if(typeof clientManager!=='undefined'){
+    clientManager.addClient({
+      name,
+      phone,
+      email,
+      addr,
+      city,
+      state,
+      cep,
+      totalAmount:paymentTier.payAmount
+    });
+  }
+
+  cart=[];
+  saveCart();
+  renderCart();
+  updateCartCount();
+
+  document.getElementById('paymentAmount').textContent=formatMoney(paymentTier.payAmount);
+  document.getElementById('paymentTierInfo').textContent=`Total do carrinho: ${formatMoney(subtotal)} | Faixa: ${paymentTier.label}`;
+  document.getElementById('orderStep1').style.display='none';
+  document.getElementById('orderStep2').style.display='block';
+}
+function copyPix(){
+  const key='716.000.091-90';
+  navigator.clipboard?navigator.clipboard.writeText(key).then(()=>showToast('✅ Chave PIX copiada!')).catch(fb):fb();
+  function fb(){const e=document.createElement('textarea');e.value=key;document.body.appendChild(e);e.select();document.execCommand('copy');document.body.removeChild(e);showToast('✅ Chave PIX copiada!');}
+}
+function confirmPayment(){document.getElementById('orderStep2').style.display='none';document.getElementById('orderStep3').style.display='block';document.getElementById('orderIdDisplay').textContent=currentOrderId;}
+function openCart(){
+  renderCart();
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartSidebar').classList.add('open');
+}
+function closeCart(){document.getElementById('cartOverlay').classList.remove('open');document.getElementById('cartSidebar').classList.remove('open');}
+function renderCart(){
+  const body=document.getElementById('cartBody'),footer=document.getElementById('cartFooter');
+  if(!cart.length){
+    body.innerHTML='<div class="cart-empty"><span>🛒</span>Adicione itens ao carrinho para liberar o checkout</div>';
+    footer.style.display='none';
+    return;
+  }
+
+  const subtotal=getCartSubtotal();
+  const itemCount=getCartItemCount();
+  const paymentTier=getPaymentTierForTotal(subtotal);
+
+  body.innerHTML=cart.map((item)=>`
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-brand">${item.brand} | ${item.flavor}</div>
+        <div class="cart-item-price">${formatMoney(item.price)}</div>
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.6rem;">
+          <button type="button" onclick="changeCartQty(${item.productId},-1)" style="background:var(--surface);border:1px solid var(--border);color:var(--text);width:28px;height:28px;border-radius:8px;cursor:pointer;">-</button>
+          <strong style="min-width:20px;text-align:center;">${item.qty}</strong>
+          <button type="button" onclick="changeCartQty(${item.productId},1)" style="background:var(--surface);border:1px solid var(--border);color:var(--text);width:28px;height:28px;border-radius:8px;cursor:pointer;">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${item.productId})">✕</button>
+    </div>
+  `).join('')+`
+    <div style="margin-top:1rem;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;">
+      <div class="summary-row"><span>Itens no carrinho</span><span>${itemCount}</span></div>
+      <div class="summary-row"><span>Total dos produtos</span><span>${formatMoney(subtotal)}</span></div>
+      <div class="summary-row"><span>Faixa liberada</span><span>${paymentTier?formatMoney(paymentTier.payAmount):'Abaixo do minimo'}</span></div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-top:0.75rem;">O alto desconto é aplicado por se tratar da primeira compra do usuário, como forma de benefício de boas-vindas.
+</div>
+    </div>`;
+  footer.style.display='block';
+  document.getElementById('cartTotal').textContent=paymentTier?formatMoney(paymentTier.payAmount):formatMoney(subtotal);
+}
+function removeFromCart(productId){
+  cart=cart.filter((item)=>item.productId!==productId);
+  saveCart();
+  renderCart();
+  updateCartCount();
+}
+function updateCartCount(){document.getElementById('cartCount').textContent=String(getCartItemCount());}
+function checkoutCart(){
+  if(!ensureAuthenticated('finalizar o carrinho')) return;
+  if(getCartItemCount()<1){showToast('Adicione ao menos 1 item ao carrinho para continuar.');return;}
+  if(getCartItemCount()>MAX_CART_ITEMS){showToast(`O carrinho permite no maximo ${MAX_CART_ITEMS} produtos.`);return;}
+  if(!getPaymentTierForTotal(getCartSubtotal())){showToast('O carrinho precisa passar de R$ 100,00 para gerar pagamento.');return;}
+  currentCheckoutContext='cart';
+  openCheckoutModal();
+  closeCart();
+}
+
+// ===== FUNÃ‡Ã•ES DE CARTÃƒO DE CRÃ‰DITO =====
+function openCreditCardForm(){
+  showToast('Pagamento por cartao foi removido. Use PIX.');
+}
+
+function goBackToPayment(){
+  if(typeof closePixStatusBox==='function'){
+    closePixStatusBox();
+  }
+  document.getElementById('orderStep4').style.display='none';
+  document.getElementById('orderStep2').style.display='block';
+  document.getElementById('cardNumber').value='';
+  document.getElementById('cardholderName').value='';
+  document.getElementById('cardExpiry').value='';
+  document.getElementById('cardCVV').value='';
+  document.getElementById('cardCPF').value='';
+}
+
+function formatCardNumber(input){
+  let val=input.value.replace(/\D/g,'');
+  let formatted='';
+  for(let i=0;i<val.length;i++){
+    if(i>0&&i%4===0)formatted+=' ';
+    formatted+=val[i];
+  }
+  input.value=formatted;
+}
+
+function formatExpiry(input){
+  let val=input.value.replace(/\D/g,'');
+  if(val.length>=2){
+    val=val.substring(0,2)+'/'+val.substring(2,4);
+  }
+  input.value=val;
+}
+
+function updateCardDisplay(){
+  const num=document.getElementById('cardNumber').value.replace(/\s/g,'').substring(0,16);
+  const padded=num.padEnd(16,'0');
+  const display=padded.substring(0,4)+' '+padded.substring(4,8)+' '+padded.substring(8,12)+' '+padded.substring(12,16);
+  const masked='â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢ '+padded.substring(12,16);
+  document.getElementById('cardDisplay').textContent=masked;
+}
+
+function updateCardholderDisplay(){
+  const name=document.getElementById('cardholderName').value||'SEU NOME';
+  document.getElementById('cardholderDisplay').textContent=name.substring(0,25);
+}
+
+function updateExpiryDisplay(){
+  const expiry=document.getElementById('cardExpiry').value||'MM/AA';
+  document.getElementById('cardExpiryDisplay').textContent=expiry;
+}
+
+function validateCardForm(){
+  const cardNum=document.getElementById('cardNumber').value.replace(/\D/g,'');
+  const cardholderName=document.getElementById('cardholderName').value.trim();
+  const expiry=document.getElementById('cardExpiry').value;
+  const cvv=document.getElementById('cardCVV').value.trim();
+  const cpf=document.getElementById('cardCPF').value.trim();
+
+  if(!cardNum||cardNum.length!==16){
+    showToast('⚠️ NÃºmero do cartÃ£o invÃ¡lido (16 dÃ­gitos)');
+    return false;
+  }
+  if(!cardholderName||cardholderName.length<3){
+    showToast('⚠️ Nome do titular invÃ¡lido');
+    return false;
+  }
+  if(!expiry||!expiry.match(/^\d{2}\/\d{2}$/)){
+    showToast('⚠️ Vencimento invÃ¡lido (MM/AA)');
+    return false;
+  }
+  if(!cvv||cvv.length<3||cvv.length>4){
+    showToast('⚠️ CVV invÃ¡lido (3-4 dÃ­gitos)');
+    return false;
+  }
+  if(!cpf||cpf.length!==11){
+    showToast('⚠️ CPF invÃ¡lido (11 dÃ­gitos)');
+    return false;
+  }
+  return true;
+}
+
+function submitCreditCard(){
+  showToast('Pagamento por cartao foi removido. Use PIX.');
+}
+
+// ===== FIM FUNÃ‡Ã•ES CARTÃƒO DE CRÃ‰DITO =====
+
+// ===== FUNÃ‡Ã•ES DE GERENCIAMENTO DE CLIENTES =====
+
+function renderClientsList(clients=clientManager.clients){
+  const container=document.getElementById('clientsList');
+  if(!clients||clients.length===0){
+    container.innerHTML='<div class="no-orders" style="color:var(--muted);">Nenhum cliente encontrado</div>';
+    renderClientsStats();
+    return;
+  }
+  
+  container.innerHTML=clients.map(client=>`
+    <div class="order-card" style="margin-bottom:1rem;">
+      <div class="order-header">
+        <div>
+          <div style="font-weight:700;color:var(--accent);margin-bottom:0.3rem;">${client.name}</div>
+          <div style="font-size:0.75rem;color:var(--muted);">ID: ${client.id}</div>
+        </div>
+        <button onclick="deleteClient('${client.id}')" style="background:rgba(220,38,38,0.1);border:1px solid rgba(220,38,38,0.3);color:#f87171;padding:0.3rem 0.7rem;border-radius:4px;cursor:pointer;font-size:0.7rem;font-weight:700;">🗑 Delete</button>
+      </div>
+      <div style="margin-top:1rem;">
+        <div class="order-info"><span>📱 Telefone:</span> ${client.phone}</div>
+        <div class="order-info"><span>📧 Email:</span> ${client.email}</div>
+        <div class="order-info"><span>📍 EndereÃ§o:</span> ${client.address}, ${client.city} - ${client.state}</div>
+        <div class="order-info"><span>📮 CEP:</span> ${client.cep}</div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1rem;padding:1rem;background:var(--surface);border-radius:8px;">
+          <div>
+            <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;text-transform:uppercase;font-weight:700;">Pedidos</div>
+            <div style="font-size:1.3rem;color:var(--accent);font-weight:700;">${client.orders}</div>
+          </div>
+          <div>
+            <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;text-transform:uppercase;font-weight:700;">Total Gasto</div>
+            <div style="font-size:1.3rem;color:var(--accent);font-weight:700;">R$ ${client.totalSpent.toFixed(2).replace('.',',')}</div>
+          </div>
+          <div style="grid-column:1/-1;">
+      <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;text-transform:uppercase;font-weight:700;">Ãšltimas InteraÃ§Ãµes</div>
+            <div style="font-size:0.8rem;color:var(--muted);">Cadastro: ${client.joinDate}</div>
+            <div style="font-size:0.8rem;color:var(--muted);">Ãšltimo pedido: ${client.lastOrder}</div>
+          </div>
+        </div>
+        <div style="margin-top:1rem;">
+          <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;text-transform:uppercase;font-weight:700;">Notas</div>
+          <textarea id="notes-${client.id}" placeholder="Adicione notas sobre este cliente..." style="width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:0.7rem;border-radius:6px;font-family:'Syne',sans-serif;font-size:0.85rem;resize:vertical;min-height:60px;outline:none;">${client.notes}</textarea>
+          <button onclick="saveClientNotes('${client.id}')" style="margin-top:0.5rem;width:100%;background:rgba(0,245,212,0.15);border:1px solid rgba(0,245,212,0.3);color:var(--accent);padding:0.5rem;border-radius:6px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:0.8rem;">💾 Salvar Notas</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  
+  renderClientsStats();
+}
+
+function renderClientsStats(){
+  const stats=clientManager.getStats();
+  const container=document.getElementById('clientsStats');
+  container.innerHTML=`
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center;">
+      <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;text-transform:uppercase;font-weight:700;">Total de Clientes</div>
+      <div style="font-size:1.8rem;color:var(--accent);font-weight:700;">${stats.totalClients}</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center;">
+      <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;text-transform:uppercase;font-weight:700;">Receita Total</div>
+      <div style="font-size:1.8rem;color:var(--accent);font-weight:700;">R$ ${stats.totalRevenue.toFixed(2).replace('.',',')}</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center;">
+      <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;text-transform:uppercase;font-weight:700;">Ticket MÃ©dio</div>
+      <div style="font-size:1.8rem;color:var(--accent);font-weight:700;">R$ ${stats.avgOrderValue.toFixed(2).replace('.',',')}</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1rem;text-align:center;">
+      <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.3rem;text-transform:uppercase;font-weight:700;">Total de Pedidos</div>
+      <div style="font-size:1.8rem;color:var(--accent);font-weight:700;">${stats.totalOrders}</div>
+    </div>
+  `;
+}
+
+function showClientsTab(sortBy){
+  let clients;
+  switch(sortBy){
+    case 'recent': clients=clientManager.getClientsByRecent(); break;
+    case 'spending': clients=clientManager.getClientsBySpending(); break;
+    case 'orders': clients=clientManager.getClientsByOrders(); break;
+    default: clients=clientManager.clients;
+  }
+  renderClientsList(clients);
+}
+
+function searchClients(){
+  const term=document.getElementById('clientSearch').value.trim();
+  if(!term){
+    renderClientsList(clientManager.clients);
+    return;
+  }
+  const results=clientManager.searchClients(term);
+  renderClientsList(results);
+}
+
+function saveClientNotes(clientId){
+  const notes=document.getElementById('notes-'+clientId).value;
+  if(clientManager.updateClientNotes(clientId,notes)){
+    showToast('✅ Notas salvas com sucesso!');
+  }
+}
+
+function deleteClient(clientId){
+  if(confirm('Tem certeza que deseja deletar este cliente?')){
+    if(clientManager.deleteClient(clientId)){
+      showToast('✅ Cliente deletado!');
+      showClientsTab('recent');
+    }
+  }
+}
+
+// ===== FIM FUNÃ‡Ã•ES DE GERENCIAMENTO DE CLIENTES =====
+// As novas funÃ§Ãµes de seguranÃ§a estÃ£o nos arquivos admin-security.js e admin-functions.js
+// Mantendo funÃ§Ãµes bÃ¡sicas para compatibilidade retroativa
+function openAdmin(){} // Sobrescrito por admin-functions.js
+function closeAdmin(){} // Sobrescrito por admin-functions.js
+function loginAdmin(){} // Sobrescrito por admin-functions.js
+// As novas funÃ§Ãµes de seguranÃ§a estÃ£o nos arquivos admin-security.js e admin-functions.js
+// Mantendo funÃ§Ãµes bÃ¡sicas para compatibilidade retroativa
+function openAdmin(){} // Sobrescrito por admin-functions.js
+function closeAdmin(){} // Sobrescrito por admin-functions.js  
+function loginAdmin(){} // Sobrescrito por admin-functions.js
+// Atalho F8 para acessar painel admin
+document.addEventListener('keydown',function(e){if(e.key==='F8'||e.code==='F8'){e.preventDefault();openAdmin();}})
+function renderOrders(){
+  orders=JSON.parse(localStorage.getItem('vapeOrders')||'[]');
+  const el=document.getElementById('ordersList');
+  if(!orders.length){el.innerHTML='<div class="no-orders">📭 Nenhum pedido ainda.</div>';return;}
+  el.innerHTML=[...orders].reverse().map(o=>`<div class="order-card" id="order-${o.id}">
+    <div class="order-header"><div><div class="order-id">#${o.id}</div><div style="font-size:0.76rem;color:var(--muted);margin-top:2px">${o.date}</div></div><div class="order-status ${o.status==='approved'?'approved':o.status==='rejected'?'rejected':'pending'}">${o.status==='approved'?'✅ Envio aprovado':o.status==='rejected'?'❌ Recusado':o.status==='pending_vendor_approval'?'💸 PIX pago':o.status==='awaiting_payment'?'📱 Aguardando PIX':'⏳ Em analise'}</div></div>
+    <div style="margin-bottom:0.8rem;"><div class="order-info" style="margin:0"><strong>${o.product}</strong> â€” ${o.flavor} x${o.qty}</div><div style="font-family:'Space Mono',monospace;color:var(--accent);font-size:0.9rem;font-weight:700;margin-top:3px">${formatMoney(o.total)}</div></div>
+    ${Array.isArray(o.items)?`<div class="order-info"><span>Itens:</span> ${o.items.map((item)=>`${item.name} x${item.qty}`).join(' | ')}</div>`:''}
+    ${o.rawTotal?`<div class="order-info"><span>Total original:</span> ${formatMoney(o.rawTotal)} | ${o.paymentTierLabel||''}</div>`:''}
+    <div class="order-info"><span>Cliente:</span> ${o.client.name} | ${o.client.phone}</div>
+    <div class="order-info"><span>EndereÃ§o:</span> ${o.client.addr}</div>
+    <div class="order-info"><span>Pagamento:</span> PIX | ${o.paymentStatus==='paid'?'Pago':o.paymentStatus==='failed'?'Falhou':'Pendente'}</div>
+    ${o.obs?`<div class="order-info"><span>Obs:</span> ${o.obs}</div>`:''}
+    ${o.status==='awaiting_payment'?`<div class="order-actions"><button class="btn-approve" onclick="confirmPixPayment('${o.id}')">💸 Confirmar PIX</button><button class="btn-reject" onclick="updateOrder('${o.id}','rejected')">❌ Recusar</button></div>`:o.status==='pending_vendor_approval'?`<div class="order-actions"><button class="btn-approve" onclick="updateOrder('${o.id}','approved')">✅ Aprovar Envio</button><button class="btn-reject" onclick="updateOrder('${o.id}','rejected')">❌ Recusar</button></div>`:''}</div>`).join('');
+}
+function updateOrder(id,status){orders=JSON.parse(localStorage.getItem('vapeOrders')||'[]');const idx=orders.findIndex(o=>o.id===id);if(idx>-1){orders[idx].status=status;if(status==='rejected'&&orders[idx].paymentStatus!=='paid'){orders[idx].paymentStatus='failed';}localStorage.setItem('vapeOrders',JSON.stringify(orders));}renderOrders();showToast(status==='approved'?'✅ Envio aprovado!':'❌ Pedido recusado.');}
+function clearOrders(){if(confirm('Apagar todos os pedidos?')){localStorage.removeItem('vapeOrders');orders=[];renderOrders();}}
+function requestSupportService(service){
+  showToast(`Solicitacao de ${service} enviada. Aguarde o atendente mandar a confirmacao do servico solicitado.`);
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=normalizeMojibake(msg);t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+document.addEventListener('DOMContentLoaded',async ()=>{
+  saveStoredUsers(getStoredUsers());
+  await ensureAdminBootstrapUser();
+  await loadPaymentLinkConfigs();
+  normalizePageText();
+  startMojibakeObserver();
+  bindPersistentFields();
+  restoreCheckoutDraft();
+  updateAccountUI();
+  renderCart();
+  updateCartCount();
+  if(!getCurrentUser()){
+    openAuthOverlay('register');
+  }
+});
+</script>
+
+<!-- SISTEMA DE SEGURANÃ‡A DO PAINEL ADMIN -->
+<script src="admin-security.js"></script>
+<script src="admin-functions.js"></script>
+<script src="pix-gateway.js"></script>
+<script src="shipping-calculator.js"></script>
+<script src="client-manager.js"></script>
+
+</body>
+</html>
