@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "updatedAt": "",
+  "tiers": {
+    "faixa_100": {
+      "paymentLink": "",
+      "qrCodeImage": "",
+      "pixCode": "",
+      "updatedAt": ""
+    },
+    "faixa_150": {
+      "paymentLink": "",
+      "qrCodeImage": "",
+      "pixCode": "",
+      "updatedAt": ""
+    },
+    "faixa_200": {
+      "paymentLink": "",
+      "qrCodeImage": "",
+      "pixCode": "",
+      "updatedAt": ""
+    },
+    "faixa_250": {
+      "paymentLink": "",
+      "qrCodeImage": "",
+      "pixCode": "",
+      "updatedAt": ""
+    },
+    "faixa_300": {
+      "paymentLink": "",
+      "qrCodeImage": "",
+      "pixCode": "",
+      "updatedAt": ""
+    },
+    "faixa_350": {
+      "paymentLink": "",
+      "qrCodeImage": "",
+      "pixCode": "",
+      "updatedAt": ""
+    },
+    "faixa_400": {
+      "paymentLink": "",
+      "qrCodeImage": "",
+      "pixCode": "",
+      "updatedAt": ""
+    }
+  }
+}
